@@ -6,7 +6,6 @@ use App\Models\AgeGroup;
 use App\Models\Household;
 use App\Models\Member;
 use App\Models\MembershipStatus;
-use Illuminate\Http\Request;
 use Inertia\Inertia;
 use Inertia\Response;
 
@@ -56,6 +55,25 @@ class DashboardController extends Controller
                 return $member;
             });
 
+        // Get members with birthdays in the current month
+        $currentMonth = now()->month;
+        $birthdayMembers = Member::with(['household', 'membershipStatus'])
+            ->whereNotNull('date_of_birth')
+            ->whereMonth('date_of_birth', $currentMonth)
+            ->orderByRaw('DAY(date_of_birth)')
+            ->get()
+            ->map(function ($member) {
+                $ageGroup = $member->getAgeGroup();
+                $member->age_group = $ageGroup ? $ageGroup->name : null;
+
+                if ($member->date_of_birth) {
+                    $member->birthday_day = $member->date_of_birth->day;
+                    $member->turning_age = $member->date_of_birth->age + 1; // Age they're turning
+                }
+
+                return $member;
+            });
+
         return Inertia::render('Dashboard/Index', [
             'stats' => [
                 'total_members' => $totalMembers,
@@ -65,6 +83,8 @@ class DashboardController extends Controller
             'membersByStatus' => $membersByStatus,
             'membersByAgeGroup' => $membersByAgeGroup,
             'recentMembers' => $recentMembers,
+            'birthdayMembers' => $birthdayMembers,
+            'currentMonth' => now()->format('F Y'),
         ]);
     }
 }
