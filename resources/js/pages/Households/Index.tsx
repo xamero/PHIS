@@ -2,7 +2,7 @@ import { Head, Link, router } from '@inertiajs/react';
 
 import AppLayout from '@/layouts/app-layout';
 import { dashboard } from '@/routes';
-import households from '@/routes/households/index';
+import householdsRoute from '@/routes/households/index';
 import { type BreadcrumbItem } from '@/types';
 
 const breadcrumbs: BreadcrumbItem[] = [
@@ -12,7 +12,7 @@ const breadcrumbs: BreadcrumbItem[] = [
     },
     {
         title: 'Households',
-        href: households.index().url,
+        href: householdsRoute.index().url,
     },
 ];
 
@@ -20,6 +20,16 @@ interface Household {
     id: number;
     household_number: string;
     address: string | null;
+    housing_unit: {
+        id: number;
+        house_number: string;
+        address: string | null;
+    } | null;
+    household_head: {
+        id: number;
+        first_name: string;
+        last_name: string;
+    } | null;
     representative: {
         id: number;
         first_name: string;
@@ -43,7 +53,7 @@ interface Props {
 export default function HouseholdsIndex({ households, filters }: Props) {
     const handleFilterChange = (key: string, value: string) => {
         router.get(
-            households.index().url,
+            householdsRoute.index().url,
             {
                 ...filters,
                 [key]: value || undefined,
@@ -59,7 +69,7 @@ export default function HouseholdsIndex({ households, filters }: Props) {
                 <div className="flex items-center justify-between">
                     <h1 className="text-2xl font-bold text-sidebar-foreground">Households</h1>
                     <Link
-                        href={households.create().url}
+                        href={householdsRoute.create().url}
                         className="rounded-lg bg-blue-600 px-4 py-2 text-white hover:bg-blue-700"
                     >
                         Add Household
@@ -87,7 +97,7 @@ export default function HouseholdsIndex({ households, filters }: Props) {
                             households.data.map((household) => (
                                 <Link
                                     key={household.id}
-                                    href={households.show(household.id).url}
+                                    href={householdsRoute.show(household.id).url}
                                     className="block p-4 transition-colors hover:bg-sidebar-border/30"
                                 >
                                     <div className="flex items-center justify-between">
@@ -95,6 +105,12 @@ export default function HouseholdsIndex({ households, filters }: Props) {
                                             <p className="font-medium text-sidebar-foreground">
                                                 {household.household_number}
                                             </p>
+                                            {household.housing_unit && (
+                                                <p className="text-sm text-sidebar-foreground/70">
+                                                    Housing Unit: {household.housing_unit.house_number}
+                                                    {household.housing_unit.address && ` - ${household.housing_unit.address}`}
+                                                </p>
+                                            )}
                                             {household.address && (
                                                 <p className="text-sm text-sidebar-foreground/70">
                                                     {household.address}
@@ -106,10 +122,19 @@ export default function HouseholdsIndex({ households, filters }: Props) {
                                                 {household.members_count} member
                                                 {household.members_count !== 1 ? 's' : ''}
                                             </span>
+                                            {household.household_head && (
+                                                <p className="text-xs text-sidebar-foreground/70">
+                                                    Head: {household.household_head.first_name}{' '}
+                                                    {household.household_head.last_name}
+                                                </p>
+                                            )}
                                             {household.representative && (
                                                 <p className="text-xs text-sidebar-foreground/70">
                                                     Rep: {household.representative.first_name}{' '}
                                                     {household.representative.last_name}
+                                                    {household.household_head && household.representative.id === household.household_head.id && (
+                                                        <span className="ml-1">(Same)</span>
+                                                    )}
                                                 </p>
                                             )}
                                         </div>

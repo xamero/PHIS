@@ -35,10 +35,22 @@ interface Household {
     household_number: string;
     address: string | null;
     notes: string | null;
+    housing_unit: {
+        id: number;
+        house_number: string;
+        address: string | null;
+    } | null;
+    household_head: {
+        id: number;
+        first_name: string;
+        last_name: string;
+        member_number: string;
+    } | null;
     representative: {
         id: number;
         first_name: string;
         last_name: string;
+        member_number: string;
     } | null;
     members: Member[];
 }
@@ -76,18 +88,39 @@ export default function HouseholdsShow({ household }: Props) {
                                     {household.household_number}
                                 </dd>
                             </div>
+                            {household.housing_unit && (
+                                <div>
+                                    <dt className="text-sm text-sidebar-foreground/70">Housing Unit</dt>
+                                    <dd className="font-medium text-sidebar-foreground">
+                                        {household.housing_unit.house_number}
+                                        {household.housing_unit.address && ` - ${household.housing_unit.address}`}
+                                    </dd>
+                                </div>
+                            )}
                             {household.address && (
                                 <div>
                                     <dt className="text-sm text-sidebar-foreground/70">Address</dt>
                                     <dd className="font-medium text-sidebar-foreground">{household.address}</dd>
                                 </div>
                             )}
+                            {household.household_head && (
+                                <div>
+                                    <dt className="text-sm text-sidebar-foreground/70">Household Head</dt>
+                                    <dd className="font-medium text-sidebar-foreground">
+                                        {household.household_head.first_name}{' '}
+                                        {household.household_head.last_name} ({household.household_head.member_number})
+                                    </dd>
+                                </div>
+                            )}
                             {household.representative && (
                                 <div>
-                                    <dt className="text-sm text-sidebar-foreground/70">Representative</dt>
+                                    <dt className="text-sm text-sidebar-foreground/70">Representative to Association</dt>
                                     <dd className="font-medium text-sidebar-foreground">
                                         {household.representative.first_name}{' '}
-                                        {household.representative.last_name}
+                                        {household.representative.last_name} ({household.representative.member_number})
+                                        {household.household_head && household.representative.id === household.household_head.id && (
+                                            <span className="ml-2 text-xs text-sidebar-foreground/70">(Same as household head)</span>
+                                        )}
                                     </dd>
                                 </div>
                             )}

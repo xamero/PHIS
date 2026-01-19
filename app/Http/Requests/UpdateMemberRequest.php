@@ -6,6 +6,7 @@ use App\Models\Household;
 use App\Models\MembershipStatus;
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
 
 class UpdateMemberRequest extends FormRequest
 {
@@ -33,11 +34,34 @@ class UpdateMemberRequest extends FormRequest
             'age' => ['nullable', 'integer', 'min:0', 'max:150'],
             'household_id' => ['required', 'exists:'.Household::class.',id'],
             'membership_status_id' => ['required', 'exists:'.MembershipStatus::class.',id'],
-            'permanent_address' => ['nullable', 'string', 'max:500'],
-            'present_address' => ['nullable', 'string', 'max:500'],
             'occupation' => ['nullable', 'string', 'max:255'],
-            'estimated_income' => ['nullable', 'numeric', 'min:0', 'max:999999999.99'],
             'health_information' => ['nullable', 'string', 'max:1000'],
+            // Contact Information
+            'phone' => ['nullable', 'string', 'max:20'],
+            'email' => ['nullable', 'email', 'max:255'],
+            'emergency_contact_name' => ['nullable', 'string', 'max:255'],
+            'emergency_contact_phone' => ['nullable', 'string', 'max:20'],
+            'emergency_contact_relationship' => ['nullable', 'string', 'max:100'],
+            // Personal Information
+            'gender' => ['nullable', Rule::in(['male', 'female', 'other', 'prefer_not_to_say'])],
+            'civil_status' => ['nullable', Rule::in(['single', 'married', 'widowed', 'divorced', 'separated'])],
+            'nationality' => ['nullable', 'string', 'max:100'],
+            'religion' => ['nullable', 'string', 'max:100'],
+            // Education
+            'educational_attainment' => ['nullable', 'string', 'max:255'],
+            // Employment
+            'employer' => ['nullable', 'string', 'max:255'],
+            'work_address' => ['nullable', 'string', 'max:500'],
+            'employment_status' => ['nullable', Rule::in(['employed', 'unemployed', 'self_employed', 'student', 'retired', 'housewife'])],
+            // Health
+            'blood_type' => ['nullable', 'string', 'max:10'],
+            'disabilities' => ['nullable', 'string', 'max:1000'],
+            'medical_conditions' => ['nullable', 'string', 'max:1000'],
+            // Government IDs
+            'sss_number' => ['nullable', 'string', 'max:20'],
+            'tin_number' => ['nullable', 'string', 'max:20'],
+            'philhealth_number' => ['nullable', 'string', 'max:20'],
+            'pagibig_number' => ['nullable', 'string', 'max:20'],
         ];
     }
 

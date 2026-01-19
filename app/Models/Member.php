@@ -8,7 +8,6 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\MorphMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
-use Illuminate\Support\Str;
 
 class Member extends Model
 {
@@ -24,11 +23,34 @@ class Member extends Model
         'age',
         'household_id',
         'membership_status_id',
-        'permanent_address',
-        'present_address',
         'occupation',
-        'estimated_income',
         'health_information',
+        // Contact Information
+        'phone',
+        'email',
+        'emergency_contact_name',
+        'emergency_contact_phone',
+        'emergency_contact_relationship',
+        // Personal Information
+        'gender',
+        'civil_status',
+        'nationality',
+        'religion',
+        // Education
+        'educational_attainment',
+        // Employment
+        'employer',
+        'work_address',
+        'employment_status',
+        // Health
+        'blood_type',
+        'disabilities',
+        'medical_conditions',
+        // Government IDs
+        'sss_number',
+        'tin_number',
+        'philhealth_number',
+        'pagibig_number',
     ];
 
     protected function casts(): array
@@ -36,7 +58,6 @@ class Member extends Model
         return [
             'date_of_birth' => 'date',
             'age' => 'integer',
-            'estimated_income' => 'decimal:2',
         ];
     }
 
@@ -98,9 +119,9 @@ class Member extends Model
                 $query->where(function ($q) {
                     $q->whereNull('min_age')->orWhere('min_age', '<=', $this->age);
                 })
-                ->where(function ($q) {
-                    $q->whereNull('max_age')->orWhere('max_age', '>=', $this->age);
-                });
+                    ->where(function ($q) {
+                        $q->whereNull('max_age')->orWhere('max_age', '>=', $this->age);
+                    });
             })
             ->orderBy('sort_order')
             ->first();
@@ -111,23 +132,35 @@ class Member extends Model
      */
     public function getProfileCompletenessAttribute(): int
     {
-        $fields = [
+        $requiredFields = [
             'first_name' => ! empty($this->first_name),
             'last_name' => ! empty($this->last_name),
             'date_of_birth' => ! empty($this->date_of_birth),
             'household_id' => ! empty($this->household_id),
             'membership_status_id' => ! empty($this->membership_status_id),
-            'permanent_address' => ! empty($this->permanent_address),
-            'present_address' => ! empty($this->present_address),
-            'occupation' => ! empty($this->occupation),
-            'estimated_income' => ! empty($this->estimated_income),
-            'health_information' => ! empty($this->health_information),
         ];
 
-        $filled = count(array_filter($fields));
-        $total = count($fields);
+        $optionalFields = [
+            'phone' => ! empty($this->phone),
+            'email' => ! empty($this->email),
+            'gender' => ! empty($this->gender),
+            'civil_status' => ! empty($this->civil_status),
+            'occupation' => ! empty($this->occupation),
+            'educational_attainment' => ! empty($this->educational_attainment),
+            'employment_status' => ! empty($this->employment_status),
+            'blood_type' => ! empty($this->blood_type),
+            'emergency_contact_name' => ! empty($this->emergency_contact_name),
+            'emergency_contact_phone' => ! empty($this->emergency_contact_phone),
+        ];
 
-        return (int) round(($filled / $total) * 100);
+        $requiredFilled = count(array_filter($requiredFields));
+        $optionalFilled = count(array_filter($optionalFields));
+
+        // Required fields are weighted 60%, optional fields 40%
+        $requiredScore = ($requiredFilled / count($requiredFields)) * 60;
+        $optionalScore = ($optionalFilled / count($optionalFields)) * 40;
+
+        return (int) round($requiredScore + $optionalScore);
     }
 
     public function household(): BelongsTo

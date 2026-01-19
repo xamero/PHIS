@@ -20,7 +20,7 @@ class HouseholdController extends Controller
     {
         $this->authorize('viewAny', Household::class);
 
-        $query = Household::with(['representative', 'members'])->withCount('members');
+        $query = Household::with(['householdHead', 'representative', 'members', 'housingUnit'])->withCount('members');
 
         if ($request->filled('search')) {
             $search = $request->search;
@@ -45,7 +45,10 @@ class HouseholdController extends Controller
     {
         $this->authorize('create', Household::class);
 
-        return Inertia::render('Households/Create');
+        return Inertia::render('Households/Create', [
+            'members' => \App\Models\Member::orderBy('last_name')->orderBy('first_name')->get(['id', 'first_name', 'last_name', 'member_number']),
+            'housingUnits' => \App\Models\HousingUnit::orderBy('house_number')->get(['id', 'house_number', 'address']),
+        ]);
     }
 
     /**
@@ -65,7 +68,7 @@ class HouseholdController extends Controller
     {
         $this->authorize('view', $household);
 
-        $household->load(['members.membershipStatus', 'representative']);
+        $household->load(['members.membershipStatus', 'householdHead', 'representative', 'housingUnit']);
 
         $household->members->transform(function ($member) {
             $ageGroup = $member->getAgeGroup();
@@ -86,10 +89,11 @@ class HouseholdController extends Controller
     {
         $this->authorize('update', $household);
 
-        $household->load('members');
+        $household->load('members', 'housingUnit');
 
         return Inertia::render('Households/Edit', [
             'household' => $household,
+            'housingUnits' => \App\Models\HousingUnit::orderBy('house_number')->get(['id', 'house_number', 'address']),
         ]);
     }
 
@@ -98,9 +102,23 @@ class HouseholdController extends Controller
      */
     public function update(UpdateHouseholdRequest $request, Household $household): RedirectResponse
     {
+        $oldHouseholdHeadId = $household->household_head_id;
         $oldRepresentativeId = $household->representative_id;
 
         $household->update($request->validated());
+
+        if ($oldHouseholdHeadId !== $household->household_head_id) {
+            AuditLog::create([
+                'model_type' => Household::class,
+                'model_id' => $household->id,
+                'event_type' => 'household_head_change',
+                'field_name' => 'household_head_id',
+                'old_value' => (string) $oldHouseholdHeadId,
+                'new_value' => (string) $household->household_head_id,
+                'user_id' => auth()->id(),
+                'description' => 'Household head changed',
+            ]);
+        }
 
         if ($oldRepresentativeId !== $household->representative_id) {
             AuditLog::create([

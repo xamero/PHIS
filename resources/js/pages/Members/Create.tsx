@@ -168,26 +168,132 @@ export default function CreateMember({ households, housingUnits, membershipStatu
                             </div>
 
                             <div className="rounded-xl border border-sidebar-border/70 bg-sidebar p-6 dark:border-sidebar-border">
-                                <h3 className="mb-4 text-lg font-semibold text-sidebar-foreground">Additional Information (Optional)</h3>
+                                <h3 className="mb-4 text-lg font-semibold text-sidebar-foreground">Personal Information (Optional)</h3>
                                 <div className="grid gap-6 md:grid-cols-2">
                                     <div className="grid gap-2">
-                                        <Label htmlFor="permanent_address">Permanent Address</Label>
-                                        <Input
-                                            id="permanent_address"
-                                            name="permanent_address"
-                                            placeholder="Complete permanent address"
-                                        />
-                                        <InputError message={errors.permanent_address} />
+                                        <Label htmlFor="gender">Gender</Label>
+                                        <select
+                                            id="gender"
+                                            name="gender"
+                                            className="w-full rounded-md border border-sidebar-border/70 bg-background px-3 py-2 text-sm"
+                                        >
+                                            <option value="">Select Gender</option>
+                                            <option value="male">Male</option>
+                                            <option value="female">Female</option>
+                                            <option value="other">Other</option>
+                                            <option value="prefer_not_to_say">Prefer not to say</option>
+                                        </select>
+                                        <InputError message={errors.gender} />
                                     </div>
 
                                     <div className="grid gap-2">
-                                        <Label htmlFor="present_address">Present Address</Label>
+                                        <Label htmlFor="civil_status">Civil Status</Label>
+                                        <select
+                                            id="civil_status"
+                                            name="civil_status"
+                                            className="w-full rounded-md border border-sidebar-border/70 bg-background px-3 py-2 text-sm"
+                                        >
+                                            <option value="">Select Civil Status</option>
+                                            <option value="single">Single</option>
+                                            <option value="married">Married</option>
+                                            <option value="widowed">Widowed</option>
+                                            <option value="divorced">Divorced</option>
+                                            <option value="separated">Separated</option>
+                                        </select>
+                                        <InputError message={errors.civil_status} />
+                                    </div>
+
+                                    <div className="grid gap-2">
+                                        <Label htmlFor="nationality">Nationality</Label>
                                         <Input
-                                            id="present_address"
-                                            name="present_address"
-                                            placeholder="Current address if different"
+                                            id="nationality"
+                                            name="nationality"
+                                            placeholder="e.g., Filipino"
                                         />
-                                        <InputError message={errors.present_address} />
+                                        <InputError message={errors.nationality} />
+                                    </div>
+
+                                    <div className="grid gap-2">
+                                        <Label htmlFor="religion">Religion</Label>
+                                        <Input
+                                            id="religion"
+                                            name="religion"
+                                            placeholder="e.g., Catholic, Muslim"
+                                        />
+                                        <InputError message={errors.religion} />
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div className="rounded-xl border border-sidebar-border/70 bg-sidebar p-6 dark:border-sidebar-border">
+                                <h3 className="mb-4 text-lg font-semibold text-sidebar-foreground">Contact Information (Optional)</h3>
+                                <div className="grid gap-6 md:grid-cols-2">
+                                    <div className="grid gap-2">
+                                        <Label htmlFor="phone">Phone Number</Label>
+                                        <Input
+                                            id="phone"
+                                            name="phone"
+                                            type="tel"
+                                            placeholder="+63 9XX XXX XXXX"
+                                        />
+                                        <InputError message={errors.phone} />
+                                    </div>
+
+                                    <div className="grid gap-2">
+                                        <Label htmlFor="email">Email Address</Label>
+                                        <Input
+                                            id="email"
+                                            name="email"
+                                            type="email"
+                                            placeholder="example@email.com"
+                                        />
+                                        <InputError message={errors.email} />
+                                    </div>
+
+                                    <div className="grid gap-2">
+                                        <Label htmlFor="emergency_contact_name">Emergency Contact Name</Label>
+                                        <Input
+                                            id="emergency_contact_name"
+                                            name="emergency_contact_name"
+                                            placeholder="Full name"
+                                        />
+                                        <InputError message={errors.emergency_contact_name} />
+                                    </div>
+
+                                    <div className="grid gap-2">
+                                        <Label htmlFor="emergency_contact_phone">Emergency Contact Phone</Label>
+                                        <Input
+                                            id="emergency_contact_phone"
+                                            name="emergency_contact_phone"
+                                            type="tel"
+                                            placeholder="+63 9XX XXX XXXX"
+                                        />
+                                        <InputError message={errors.emergency_contact_phone} />
+                                    </div>
+
+                                    <div className="grid gap-2">
+                                        <Label htmlFor="emergency_contact_relationship">Relationship</Label>
+                                        <Input
+                                            id="emergency_contact_relationship"
+                                            name="emergency_contact_relationship"
+                                            placeholder="e.g., Spouse, Parent, Sibling"
+                                        />
+                                        <InputError message={errors.emergency_contact_relationship} />
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div className="rounded-xl border border-sidebar-border/70 bg-sidebar p-6 dark:border-sidebar-border">
+                                <h3 className="mb-4 text-lg font-semibold text-sidebar-foreground">Education & Employment (Optional)</h3>
+                                <div className="grid gap-6 md:grid-cols-2">
+                                    <div className="grid gap-2">
+                                        <Label htmlFor="educational_attainment">Educational Attainment</Label>
+                                        <Input
+                                            id="educational_attainment"
+                                            name="educational_attainment"
+                                            placeholder="e.g., High School, College, Bachelor's Degree"
+                                        />
+                                        <InputError message={errors.educational_attainment} />
                                     </div>
 
                                     <div className="grid gap-2">
@@ -201,20 +307,60 @@ export default function CreateMember({ households, housingUnits, membershipStatu
                                     </div>
 
                                     <div className="grid gap-2">
-                                        <Label htmlFor="estimated_income">Estimated Income</Label>
+                                        <Label htmlFor="employer">Employer</Label>
                                         <Input
-                                            id="estimated_income"
-                                            name="estimated_income"
-                                            type="number"
-                                            step="0.01"
-                                            min="0"
-                                            placeholder="0.00"
+                                            id="employer"
+                                            name="employer"
+                                            placeholder="Company or organization name"
                                         />
-                                        <InputError message={errors.estimated_income} />
+                                        <InputError message={errors.employer} />
+                                    </div>
+
+                                    <div className="grid gap-2">
+                                        <Label htmlFor="work_address">Work Address</Label>
+                                        <Input
+                                            id="work_address"
+                                            name="work_address"
+                                            placeholder="Complete work address"
+                                        />
+                                        <InputError message={errors.work_address} />
+                                    </div>
+
+                                    <div className="grid gap-2">
+                                        <Label htmlFor="employment_status">Employment Status</Label>
+                                        <select
+                                            id="employment_status"
+                                            name="employment_status"
+                                            className="w-full rounded-md border border-sidebar-border/70 bg-background px-3 py-2 text-sm"
+                                        >
+                                            <option value="">Select Status</option>
+                                            <option value="employed">Employed</option>
+                                            <option value="unemployed">Unemployed</option>
+                                            <option value="self_employed">Self-Employed</option>
+                                            <option value="student">Student</option>
+                                            <option value="retired">Retired</option>
+                                            <option value="housewife">Housewife</option>
+                                        </select>
+                                        <InputError message={errors.employment_status} />
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div className="rounded-xl border border-sidebar-border/70 bg-sidebar p-6 dark:border-sidebar-border">
+                                <h3 className="mb-4 text-lg font-semibold text-sidebar-foreground">Health Information (Optional)</h3>
+                                <div className="grid gap-6 md:grid-cols-2">
+                                    <div className="grid gap-2">
+                                        <Label htmlFor="blood_type">Blood Type</Label>
+                                        <Input
+                                            id="blood_type"
+                                            name="blood_type"
+                                            placeholder="e.g., A+, B-, O+"
+                                        />
+                                        <InputError message={errors.blood_type} />
                                     </div>
 
                                     <div className="grid gap-2 md:col-span-2">
-                                        <Label htmlFor="health_information">Health Information</Label>
+                                        <Label htmlFor="health_information">General Health Information</Label>
                                         <textarea
                                             id="health_information"
                                             name="health_information"
@@ -223,6 +369,75 @@ export default function CreateMember({ households, housingUnits, membershipStatu
                                             className="w-full rounded-md border border-sidebar-border/70 bg-background px-3 py-2 text-sm"
                                         />
                                         <InputError message={errors.health_information} />
+                                    </div>
+
+                                    <div className="grid gap-2 md:col-span-2">
+                                        <Label htmlFor="disabilities">Disabilities</Label>
+                                        <textarea
+                                            id="disabilities"
+                                            name="disabilities"
+                                            rows={2}
+                                            placeholder="List any disabilities (if applicable)"
+                                            className="w-full rounded-md border border-sidebar-border/70 bg-background px-3 py-2 text-sm"
+                                        />
+                                        <InputError message={errors.disabilities} />
+                                    </div>
+
+                                    <div className="grid gap-2 md:col-span-2">
+                                        <Label htmlFor="medical_conditions">Medical Conditions</Label>
+                                        <textarea
+                                            id="medical_conditions"
+                                            name="medical_conditions"
+                                            rows={2}
+                                            placeholder="List any medical conditions (if applicable)"
+                                            className="w-full rounded-md border border-sidebar-border/70 bg-background px-3 py-2 text-sm"
+                                        />
+                                        <InputError message={errors.medical_conditions} />
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div className="rounded-xl border border-sidebar-border/70 bg-sidebar p-6 dark:border-sidebar-border">
+                                <h3 className="mb-4 text-lg font-semibold text-sidebar-foreground">Government IDs (Optional)</h3>
+                                <div className="grid gap-6 md:grid-cols-2">
+                                    <div className="grid gap-2">
+                                        <Label htmlFor="sss_number">SSS Number</Label>
+                                        <Input
+                                            id="sss_number"
+                                            name="sss_number"
+                                            placeholder="XX-XXXXXXX-X"
+                                        />
+                                        <InputError message={errors.sss_number} />
+                                    </div>
+
+                                    <div className="grid gap-2">
+                                        <Label htmlFor="tin_number">TIN Number</Label>
+                                        <Input
+                                            id="tin_number"
+                                            name="tin_number"
+                                            placeholder="XXX-XXX-XXX-XXX"
+                                        />
+                                        <InputError message={errors.tin_number} />
+                                    </div>
+
+                                    <div className="grid gap-2">
+                                        <Label htmlFor="philhealth_number">PhilHealth Number</Label>
+                                        <Input
+                                            id="philhealth_number"
+                                            name="philhealth_number"
+                                            placeholder="XX-XXXXXXXXX-X"
+                                        />
+                                        <InputError message={errors.philhealth_number} />
+                                    </div>
+
+                                    <div className="grid gap-2">
+                                        <Label htmlFor="pagibig_number">Pag-IBIG Number</Label>
+                                        <Input
+                                            id="pagibig_number"
+                                            name="pagibig_number"
+                                            placeholder="XXXX-XXXX-XXXX"
+                                        />
+                                        <InputError message={errors.pagibig_number} />
                                     </div>
                                 </div>
                             </div>

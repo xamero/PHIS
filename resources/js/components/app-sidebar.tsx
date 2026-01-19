@@ -1,5 +1,5 @@
 import { Link } from '@inertiajs/react';
-import { BookOpen, Folder, Home, LayoutGrid, Users } from 'lucide-react';
+import { BookOpen, Folder, Home, LayoutGrid, Users, Building2 } from 'lucide-react';
 
 import { NavFooter } from '@/components/nav-footer';
 import { NavMain } from '@/components/nav-main';
@@ -15,6 +15,7 @@ import {
 } from '@/components/ui/sidebar';
 import { dashboard } from '@/routes';
 import members from '@/routes/members/index';
+import households from '@/routes/households/index';
 import housingUnits from '@/routes/housing-units/index';
 import { type NavItem } from '@/types';
 
@@ -30,6 +31,11 @@ const mainNavItems: NavItem[] = [
         title: 'Housing Units',
         href: housingUnits.index(),
         icon: Home,
+    },
+    {
+        title: 'Households',
+        href: households.index(),
+        icon: Building2,
     },
     {
         title: 'Members',

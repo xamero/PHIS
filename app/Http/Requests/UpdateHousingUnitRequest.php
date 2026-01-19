@@ -31,6 +31,16 @@ class UpdateHousingUnitRequest extends FormRequest
             ],
             'address' => ['nullable', 'string', 'max:500'],
             'description' => ['nullable', 'string', 'max:1000'],
+            // Type of Building/House
+            'property_type' => ['nullable', 'string', 'max:100'],
+            // Construction Materials
+            'roof_material' => ['nullable', 'string', 'max:100'],
+            'wall_material' => ['nullable', 'string', 'max:100'],
+            // State of Repair
+            'state_of_repair' => ['nullable', Rule::in(['excellent', 'good', 'fair', 'poor', 'dilapidated'])],
+            // Year Built & Floor Area
+            'year_built' => ['nullable', 'integer', 'min:1800', 'max:'.now()->year],
+            'floor_area_sqm' => ['nullable', 'numeric', 'min:0', 'max:999999.99'],
         ];
     }
 
